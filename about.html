@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waffles Clicker</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://waffles.hackclub.com/assets/waffle-favicon.svg"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: blanchedalmond;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .content {
+        background: rgba(255, 255, 255, 0.7);
+        border: 2px solid #1f1a17;
+        border-radius: 12px;
+        padding: 24px;
+        max-width: 720px;
+        width: calc(100% - 40px);
+        color: #1f1a17;
+        font-family: "Lucida Sans";
+        line-height: 1.6;
+        box-shadow: 4px 6px 0 #1f1a17;
+      }
+
+      .content h1 {
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+
+      .content p {
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .facts {
+        list-style: square;
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+        align-self: flex-start;
+      }
+
+      .waffle-btn {
+        background: #1f1a17;
+        color: #f3e6d7;
+        border: 2px solid #1f1a17;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-family: "Lucida Sans";
+        cursor: pointer;
+      }
+
+      .waffle-btn:hover {
+        background: #f7d08a;
+        color: #1f1a17;
+        transform: translateY(-1px);
+      }
+
+      .shake {
+        animation: wiggle 0.4s ease;
+      }
+
+      @keyframes wiggle {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-4px);
+        }
+        50% {
+          transform: translateX(4px);
+        }
+        75% {
+          transform: translateX(-3px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .golden {
+        color: #b8860b;
+      }
+
+      .inverted {
+        filter: invert(1) hue-rotate(180deg);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        padding: 16px 0;
+        background: #1f1a17;
+        color: #f3e6d7;
+        font-family: "Lucida Sans";
+        font-size: 18px;
+        letter-spacing: 0.5px;
+      }
+
+      .navbar a {
+        color: #f3e6d7;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .navbar a:hover {
+        background: #f7d08a;
+        color: #1f1a17;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="main">
+      <section class="content">
+        <h1>All About Waffles</h1>
+        <p>Random facts while you give your clicking finger a break:</p>
+        <ul class="facts">
+          <li>Waffles likely originated in the Middle Ages.</li>
+          <li>
+            Belgian waffles were introduced to the United States at the 1962
+            World’s Fair in Seattle.
+          </li>
+          <li>
+            The world record for the largest waffle is over 110 pounds and more
+            than 8 feet long.
+          </li>
+          <li>
+            Maple syrup was first collected and boiled into sugar by Indigenous
+            peoples in North America.
+          </li>
+          <li>
+            International Waffle Day is celebrated every year on March 25.
+          </li>
+        </ul>
+        <div class="actions">
+          <button class="waffle-btn" id="waffleify">Waffle-ify</button>
+          <button class="waffle-btn" id="invertify">Invertify</button>
+          <button class="waffle-btn" id="shake">Shake</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <script>
+      const waffleifyBtn = document.getElementById("waffleify");
+      const invertifyBtn = document.getElementById("invertify");
+      const title = document.querySelector(".content h1");
+      const text = document.querySelector(".content p");
+      const facts = document.querySelectorAll(".facts li");
+      const contentBox = document.querySelector(".content");
+
+      waffleifyBtn.addEventListener("click", () => {
+        const isGolden = title.classList.toggle("golden");
+        text.classList.toggle("golden", isGolden);
+        facts.forEach((item) => item.classList.toggle("golden", isGolden));
+      });
+
+      invertifyBtn.addEventListener("click", () => {
+        document.body.classList.toggle("inverted");
+      });
+
+      document.getElementById("shake").addEventListener("click", () => {
+        contentBox.classList.remove("shake");
+        void contentBox.offsetWidth;
+        contentBox.classList.add("shake");
+      });
+    </script>
+  </body>
+</html>
